@@ -10,6 +10,8 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  // Connection URLs are no longer supported in schema files.
+  // Move connection configuration to prisma.config.ts and pass
+  // adapter or accelerateUrl to the PrismaClient constructor.
+  // See: https://pris.ly/d/config-datasource and https://pris.ly/d/prisma7-client-config
 }
-
-
