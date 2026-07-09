@@ -3,6 +3,7 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -14,4 +15,27 @@ datasource db {
   // Move connection configuration to prisma.config.ts and pass
   // adapter or accelerateUrl to the PrismaClient constructor.
   // See: https://pris.ly/d/config-datasource and https://pris.ly/d/prisma7-client-config
+}
+
+model User {
+  id              String   @id @default(uuid())
+  name            String
+  email           String   @unique
+  password        String
+  createdAt       DateTime @default(now())
+  updateAt        DateTime @updatedAt
+  profile         String
+  profilePublicId String
+  refreshToken    String
+  notes           Note[]
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
